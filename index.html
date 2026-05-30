@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fr" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimoGest — Le SaaS N°1 des Commerçants Africains</title>
+  <meta name="description" content="PrimoGest révolutionne la gestion de boutique en Afrique centrale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #00d97e; --green-dark: #00a85f; --green-glow: rgba(0,217,126,0.15);
+      --night: #080c14; --dark: #0f1520; --card: #141b28; --card2: #1a2235;
+      --border: rgba(255,255,255,0.07); --text: #f0f4ff; --muted: #8891aa;
+      --orange: #ff9f43; --red: #ff6b6b; --blue: #7b8cff; --yellow: #ffd93d;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Sora',sans-serif; background:var(--night); color:var(--text); overflow-x:hidden; }
+    body.rtl { direction:rtl; }
+    body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; z-index:0; opacity:0.4; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:16px 40px; display:flex; align-items:center; justify-content:space-between; background:rgba(8,12,20,0.85); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
+    .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-logo-icon { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--green),var(--green-dark)); display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; font-size:16px; font-family:'Cabinet Grotesk',sans-serif; box-shadow:0 0 20px var(--green-glow); }
+    .nav-logo-text { font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:20px; color:var(--text); }
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--text); }
+    .nav-right { display:flex; align-items:center; gap:12px; }
+    .lang-btns { display:flex; gap:4px; }
+    .lang-btn { background:#1a2235; border:1px solid var(--border); border-radius:6px; padding:4px 10px; color:var(--muted); font-size:11px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; }
+    .lang-btn.active { background:var(--green); color:#fff; border-color:var(--green); }
+    .nav-cta { background:var(--green); color:#fff; border:none; border-radius:10px; padding:10px 22px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; text-decoration:none; box-shadow:0 0 20px rgba(0,217,126,0.3); }
+    .nav-cta:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:120px 20px 80px; position:relative; text-align:center; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,217,126,0.15) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(123,140,255,0.08) 0%,transparent 50%); pointer-events:none; }
+    .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px); background-size:60px 60px; pointer-events:none; mask-image:radial-gradient(ellipse at center,black 30%,transparent 70%); }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(0,217,126,0.1); border:1px solid rgba(0,217,126,0.3); border-radius:999px; padding:6px 16px; font-size:12px; font-weight:700; color:var(--green); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:28px; animation:fadeDown 0.8s ease both; }
+    .hero-badge::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; box-shadow:0 0 8px var(--green); animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+    h1 { font-family:'Cabinet Grotesk',sans-serif; font-size:clamp(38px,6vw,80px); font-weight:900; line-height:1.0; letter-spacing:-0.03em; margin-bottom:24px; animation:fadeDown 0.8s ease 0.1s both; }
+    .h1-green { color:var(--green); }
+    .hero-sub { font-size:clamp(15px,2.5vw,19px); color:var(--muted); max-width:580px; line-height:1.7; margin-bottom:44px; animation:fadeDown 0.8s ease 0.2s both; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:60px; animation:fadeDown 0.8s ease 0.3s both; }
+    .btn-primary { background:var(--green); color:#fff; border:none; border-radius:12px; padding:16px 32px; font-size:16px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; box-shadow:0 4px 30px rgba(0,217,126,0.4); text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 40px rgba(0,217,126,0.5); }
+    .btn-secondary { background:transparent; color:var(--text); border:1.5px solid var(--border); border-radius:12px; padding:16px 32px; font-size:16px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
+    .btn-secondary:hover { border-color:var(--green); color:var(--green); }
+    .hero-stats { display:flex; gap:40px; justify-content:center; flex-wrap:wrap; animation:fadeDown 0.8s ease 0.4s both; }
+    .hero-stat { text-align:center; }
+    .hero-stat-num { font-family:'Cabinet Grotesk',sans-serif; font-size:32px; font-weight:900; color:var(--text); line-height:1; }
+    .hero-stat-label { font-size:12px; color:var(--muted); margin-top:4px; font-weight:600; }
+    section { padding:100px 20px; position:relative; }
+    .container { max-width:1100px; margin:0 auto; }
+    .section-badge { display:inline-block; background:rgba(0,217,126,0.1); border:1px solid rgba(0,217,126,0.2); border-radius:999px; padding:5px 14px; font-size:11px; font-weight:700; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px; }
+    .section-title { font-family:'Cabinet Grotesk',sans-serif; font-size:clamp(30px,5vw,52px); font-weight:900; line-height:1.1; letter-spacing:-0.02em; margin-bottom:16px; }
+    .section-sub { font-size:17px; color:var(--muted); line-height:1.7; max-width:560px; }
+    .problems-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:60px; }
+    .problem-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; position:relative; overflow:hidden; transition:transform 0.3s,border-color 0.3s; }
+    .problem-card:hover { transform:translateY(-4px); border-color:rgba(255,107,107,0.3); }
+    .problem-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--red),transparent); }
+    .problem-emoji { font-size:36px; margin-bottom:16px; display:block; }
+    .problem-title { font-size:18px; font-weight:700; margin-bottom:8px; }
+    .problem-desc { font-size:14px; color:var(--muted); line-height:1.6; }
+    .problem-stat { margin-top:16px; padding-top:16px; border-top:1px solid var(--border); font-size:22px; font-weight:900; font-family:'Cabinet Grotesk',sans-serif; color:var(--red); }
+    .problem-stat span { font-size:12px; color:var(--muted); font-weight:500; }
+    .solution-bg { background:linear-gradient(180deg,var(--night) 0%,var(--dark) 50%,var(--night) 100%); }
+    .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:60px; }
+    .feature-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:32px; transition:all 0.3s; position:relative; overflow:hidden; }
+    .feature-card:hover { transform:translateY(-4px); border-color:rgba(0,217,126,0.3); }
+    .feature-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:20px; }
+    .feature-title { font-size:19px; font-weight:700; margin-bottom:10px; }
+    .feature-desc { font-size:14px; color:var(--muted); line-height:1.7; }
+    .feature-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+    .feature-tag { background:rgba(0,217,126,0.08); border:1px solid rgba(0,217,126,0.15); border-radius:6px; padding:3px 10px; font-size:11px; font-weight:700; color:var(--green); }
+    .roles-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:60px; max-width:700px; margin-left:auto; margin-right:auto; }
+    .role-card { background:var(--card); border-radius:20px; padding:32px; border:1px solid var(--border); transition:all 0.3s; }
+    .role-card:hover { transform:translateY(-4px); }
+    .role-card.featured { background:linear-gradient(135deg,rgba(0,217,126,0.1),rgba(0,217,126,0.05)); border-color:rgba(0,217,126,0.3); }
+    .role-icon { font-size:48px; margin-bottom:16px; display:block; }
+    .role-title { font-family:'Cabinet Grotesk',sans-serif; font-size:22px; font-weight:800; margin-bottom:8px; }
+    .role-desc { font-size:14px; color:var(--muted); margin-bottom:20px; line-height:1.6; }
+    .role-list { list-style:none; }
+    .role-list li { font-size:13px; padding:6px 0; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; color:var(--muted); }
+    .role-list li::before { content:'✓'; color:var(--green); font-weight:700; }
+    .role-list li.no::before { content:'✕'; color:var(--red); }
+    .role-list li.no { color:rgba(255,107,107,0.5); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; margin-top:60px; align-items:start; }
+    .price-card { background:var(--card); border-radius:24px; padding:36px; border:1px solid var(--border); transition:all 0.3s; }
+    .price-card:hover { transform:translateY(-4px); }
+    .price-card.popular { background:linear-gradient(135deg,rgba(0,217,126,0.08),var(--card)); border-color:var(--green); position:relative; }
+    .popular-badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--green); color:#fff; border-radius:999px; padding:4px 16px; font-size:11px; font-weight:700; white-space:nowrap; }
+    .price-plan { font-size:13px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px; }
+    .price-amount { font-family:'Cabinet Grotesk',sans-serif; font-size:48px; font-weight:900; line-height:1; margin-bottom:4px; }
+    .price-period { font-size:13px; color:var(--muted); margin-bottom:24px; }
+    .price-divider { border:none; border-top:1px solid var(--border); margin-bottom:24px; }
+    .price-features { list-style:none; }
+    .price-features li { font-size:14px; padding:8px 0; display:flex; align-items:center; gap:10px; color:var(--muted); }
+    .price-features li::before { content:'✓'; color:var(--green); font-weight:700; font-size:12px; flex-shrink:0; }
+    .price-features li.disabled { opacity:0.4; }
+    .price-features li.disabled::before { content:'✕'; color:var(--red); }
+    .price-btn { width:100%; margin-top:28px; padding:14px; border-radius:12px; font-size:15px; font-weight:700; cursor:pointer; font-family:'Sora',sans-serif; transition:all 0.2s; }
+    .price-btn-primary { background:var(--green); color:#fff; border:none; box-shadow:0 4px 20px rgba(0,217,126,0.3); }
+    .price-btn-primary:hover { transform:translateY(-1px); }
+    .price-btn-secondary { background:transparent; color:var(--text); border:1.5px solid var(--border); }
+    .price-btn-secondary:hover { border-color:var(--green); color:var(--green); }
+    .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:60px; }
+    .testimonial-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; transition:all 0.3s; }
+    .testimonial-card:hover { border-color:rgba(0,217,126,0.2); transform:translateY(-3px); }
+    .testimonial-stars { color:var(--yellow); font-size:16px; margin-bottom:16px; }
+    .testimonial-text { font-size:15px; line-height:1.7; color:var(--muted); margin-bottom:20px; font-style:italic; }
+    .testimonial-text strong { color:var(--text); font-style:normal; }
+    .testimonial-author { display:flex; align-items:center; gap:12px; }
+    .testimonial-avatar { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .testimonial-name { font-size:14px; font-weight:700; color:var(--text); }
+    .testimonial-role { font-size:12px; color:var(--muted); }
+    .faq-list { margin-top:60px; max-width:740px; }
+    .faq-item { border:1px solid var(--border); border-radius:14px; margin-bottom:12px; overflow:hidden; transition:border-color 0.2s; }
+    .faq-item:hover { border-color:rgba(0,217,126,0.2); }
+    .faq-question { padding:20px 24px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; background:var(--card); }
+    .faq-question-text { font-size:15px; font-weight:600; color:var(--text); }
+    .faq-toggle { font-size:20px; color:var(--green); font-weight:300; transition:transform 0.2s; }
+    .faq-answer { padding:0 24px; max-height:0; overflow:hidden; transition:all 0.3s ease; font-size:14px; color:var(--muted); line-height:1.7; background:var(--card); }
+    .faq-item.open .faq-answer { max-height:200px; padding:0 24px 20px; }
+    .faq-item.open .faq-toggle { transform:rotate(45deg); }
+    .cta-section { text-align:center; background:linear-gradient(135deg,rgba(0,217,126,0.08) 0%,rgba(123,140,255,0.05) 100%); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    footer { padding:60px 20px 30px; border-top:1px solid var(--border); }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px; max-width:1100px; margin-left:auto; margin-right:auto; margin-bottom:48px; }
+    .footer-brand p { font-size:14px; color:var(--muted); line-height:1.7; margin-top:14px; max-width:280px; }
+    .footer-col-title { font-size:12px; font-weight:700; color:var(--text); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px; }
+    .footer-links { list-style:none; }
+    .footer-links li { margin-bottom:10px; }
+    .footer-links a { font-size:14px; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--green); }
+    .footer-bottom { max-width:1100px; margin:0 auto; padding-top:28px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .footer-copy { font-size:13px; color:var(--muted); }
+    .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:0 auto; max-width:1100px; }
+    .whatsapp-float { position:fixed; bottom:24px; right:24px; z-index:999; width:58px; height:58px; border-radius:50%; background:#25D366; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,0.4); transition:all 0.2s; text-decoration:none; }
+    .whatsapp-float:hover { transform:scale(1.1); }
+    .reveal { opacity:0; transform:translateY(30px); transition:all 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @media (max-width:768px) { nav{padding:14px 20px;} .nav-links{display:none;} .roles-grid{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr 1fr;} .hero-stats{gap:24px;} }
+    @media (max-width:480px) { .footer-grid{grid-template-columns:1fr;} .hero-btns{flex-direction:column;align-items:center;} }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">P</div>
+    <span class="nav-logo-text">PrimoGest</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#fonctionnalites" data-t="nav_features">Fonctionnalités</a></li>
+    <li><a href="#roles" data-t="nav_roles">Qui peut l'utiliser</a></li>
+    <li><a href="#securite" data-t="nav_security">Sécurité</a></li>
+    <li><a href="#prix" data-t="nav_pricing">Tarifs</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-btns">
+      <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ar')">AR</button>
+    </div>
+    <a href="https://mamystock.vercel.app" target="_blank" class="nav-cta" data-t="nav_cta">Essayer gratuitement →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge" data-t="hero_badge">🌍 N°1 en Afrique Centrale</div>
+  <h1 data-t="hero_title">Gère ta boutique<br/><span class="h1-green">comme un géant</span></h1>
+  <p class="hero-sub" data-t="hero_sub">PrimoGest donne aux commerçants africains les outils des grandes entreprises mondiales. Stock, ventes, dettes, factures — tout en un, même sans internet.</p>
+  <div class="hero-btns">
+    <a href="https://mamystock.vercel.app" target="_blank" class="btn-primary" data-t="hero_cta1">🚀 Commencer gratuitement</a>
+    <a href="#fonctionnalites" class="btn-secondary" data-t="hero_cta2">Voir comment ça marche →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">50M+</div><div class="hero-stat-label" data-t="stat1">Commerçants adressables</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label" data-t="stat2">Langues (FR, EN, AR)</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label" data-t="stat3">Fonctionne hors ligne</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">0 FCFA</div><div class="hero-stat-label" data-t="stat4">Pour commencer</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLÈME -->
+<section>
+  <div class="container reveal">
+    <div class="section-badge" data-t="prob_badge">Le problème</div>
+    <h2 class="section-title" data-t="prob_title">Le commerce africain<br/>perd des milliards chaque année</h2>
+    <p class="section-sub" data-t="prob_sub">Les commerçants africains sont talentueux. Mais sans les bons outils, ils perdent de l'argent chaque jour sans le savoir.</p>
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <span class="problem-emoji">📝</span>
+        <div class="problem-title" data-t="prob1_title">Le cahier ne suffit plus</div>
+        <div class="problem-desc" data-t="prob1_desc">Dettes oubliées, erreurs de calcul, cahier perdu — le système papier détruit la rentabilité des boutiques.</div>
+        <div class="problem-stat">40% <span data-t="prob1_stat">des dettes jamais récupérées</span></div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-emoji">📦</span>
+        <div class="problem-title" data-t="prob2_title">Stock incontrôlé</div>
+        <div class="problem-desc" data-t="prob2_desc">Sans suivi en temps réel, les ruptures de stock font perdre des ventes, et le surstock immobilise du capital.</div>
+        <div class="problem-stat">30% <span data-t="prob2_stat">de perte sur le stock</span></div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-emoji">👀</span>
+        <div class="problem-title" data-t="prob3_title">Vendeurs incontrôlables</div>
+        <div class="problem-desc" data-t="prob3_desc">Sans système de traçabilité, il est impossible de savoir qui a vendu quoi, quand, et à quel prix.</div>
+        <div class="problem-stat">15% <span data-t="prob3_stat">de perte due aux vendeurs</span></div>
+      </div>
+      <div class="problem-card reveal">
+        <span class="problem-emoji">📊</span>
+        <div class="problem-title" data-t="prob4_title">Aucune visibilité business</div>
+        <div class="problem-desc" data-t="prob4_desc">Sans rapports, le commerçant ne sait pas si son business est rentable ni quels produits lui rapportent vraiment.</div>
+        <div class="problem-stat">70% <span data-t="prob4_stat">sans vision financière claire</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FONCTIONNALITÉS -->
+<section id="fonctionnalites" class="solution-bg">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-badge" data-t="feat_badge">La solution</div>
+      <h2 class="section-title" data-t="feat_title">Tout ce dont tu as besoin,<br/>dans ton téléphone</h2>
+      <p class="section-sub" data-t="feat_sub">PrimoGest est le seul SaaS conçu spécifiquement pour les commerçants d'Afrique centrale. Simple, puissant, et ça marche même sans internet.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(0,217,126,0.1)">📦</div>
+        <div class="feature-title" data-t="f1_title">Gestion de Stock</div>
+        <div class="feature-desc" data-t="f1_desc">Ajoute tes produits, suis les quantités en temps réel, reçois des alertes avant la rupture. Ton stock ne te surprend plus jamais.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="f1_t1">Alertes automatiques</span><span class="feature-tag" data-t="f1_t2">Calcul de marge</span></div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(255,217,61,0.1)">🛒</div>
+        <div class="feature-title" data-t="f2_title">Ventes Express</div>
+        <div class="feature-desc" data-t="f2_desc">Enregistre une vente en moins de 10 secondes. Cash, Mobile Money, ou crédit — PrimoGest gère tout.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="f2_t1">10 sec par vente</span><span class="feature-tag" data-t="f2_t2">3 modes de paiement</span></div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(255,107,107,0.1)">📋</div>
+        <div class="feature-title" data-t="f3_title">Cahier de Dettes</div>
+        <div class="feature-desc" data-t="f3_desc">Plus jamais une dette oubliée. Fiche client complète, historique, remboursements — tout est tracé automatiquement.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="f3_t1">Fiche client</span><span class="feature-tag" data-t="f3_t2">Rappel WhatsApp</span></div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(123,140,255,0.1)">🧾</div>
+        <div class="feature-title" data-t="f4_title">Factures Uniques</div>
+        <div class="feature-desc" data-t="f4_desc">Génère des factures professionnelles avec numéro unique, heure exacte, et nom du vendeur. Imprimable via Bluetooth.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="f4_t1">N° unique</span><span class="feature-tag" data-t="f4_t2">Impression Bluetooth</span></div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(0,217,126,0.1)">📊</div>
+        <div class="feature-title" data-t="f5_title">Rapports & Statistiques</div>
+        <div class="feature-desc" data-t="f5_desc">Chiffre d'affaires, bénéfice, top produits, performance par vendeur — tu sais exactement où va ton argent.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="f5_t1">Stats en temps réel</span><span class="feature-tag" data-t="f5_t2">Top produits</span></div>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:rgba(255,159,67,0.1)">📡</div>
+        <div class="feature-title" data-t="f6_title">100% Hors Ligne</div>
+        <div class="feature-desc" data-t="f6_desc">Vends même sans réseau. Quand internet revient, tout se synchronise automatiquement avec le cloud Firebase.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="f6_t1">Sans WiFi</span><span class="feature-tag" data-t="f6_t2">Sync automatique</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROLES -->
+<section id="roles">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-badge" data-t="roles_badge">2 rôles</div>
+      <h2 class="section-title" data-t="roles_title">Un accès adapté<br/>à chaque personne</h2>
+      <p class="section-sub" data-t="roles_sub">Propriétaire ou vendeur — chacun voit uniquement ce dont il a besoin. Ta boutique est protégée.</p>
+    </div>
+    <div class="roles-grid reveal">
+      <div class="role-card featured">
+        <span class="role-icon">🏪</span>
+        <div class="role-title" style="color:var(--green)" data-t="role1_title">Propriétaire</div>
+        <p class="role-desc" data-t="role1_desc">Le patron de la boutique. Il voit tout et contrôle tout.</p>
+        <ul class="role-list">
+          <li data-t="role1_f1">Gestion stock complète</li>
+          <li data-t="role1_f2">Toutes les ventes + rapports</li>
+          <li data-t="role1_f3">Cahier de dettes clients</li>
+          <li data-t="role1_f4">Factures personnalisées</li>
+          <li data-t="role1_f5">Gestion des vendeurs</li>
+          <li data-t="role1_f6">Bilan financier trimestriel</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">👨‍💼</span>
+        <div class="role-title" data-t="role2_title">Vendeur</div>
+        <p class="role-desc" data-t="role2_desc">Le caissier. Il vend uniquement — sans toucher aux données sensibles.</p>
+        <ul class="role-list">
+          <li data-t="role2_f1">Enregistrer des ventes</li>
+          <li data-t="role2_f2">Générer des factures</li>
+          <li class="no" data-t="role2_f3">Modifier le stock</li>
+          <li class="no" data-t="role2_f4">Voir les rapports financiers</li>
+          <li class="no" data-t="role2_f5">Accéder aux dettes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SÉCURITÉ -->
+<section id="securite" style="background:var(--dark)">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:60px">
+      <div class="section-badge" data-t="sec_badge">🔒 Sécurité</div>
+      <h2 class="section-title" data-t="sec_title">Tes données sont<br/>entre de bonnes mains</h2>
+      <p class="section-sub" style="margin:0 auto" data-t="sec_sub">PrimoGest est conçu avec les mêmes standards de sécurité que les grandes applications mondiales.</p>
+    </div>
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,217,126,0.1)">🔐</div>
+        <div class="feature-title" data-t="s1_title">Mots de passe chiffrés</div>
+        <div class="feature-desc" data-t="s1_desc">Tous les mots de passe sont chiffrés avec l'algorithme SHA-256 avant d'être stockés. Même nous ne pouvons pas les lire.</div>
+        <div class="feature-tags"><span class="feature-tag">SHA-256</span><span class="feature-tag" data-t="s1_t1">Chiffrement fort</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(123,140,255,0.1)">🛡️</div>
+        <div class="feature-title" data-t="s2_title">Firebase Google</div>
+        <div class="feature-desc" data-t="s2_desc">Tes données sont stockées sur Firebase de Google — la même infrastructure utilisée par des millions d'entreprises dans le monde.</div>
+        <div class="feature-tags"><span class="feature-tag">Google Cloud</span><span class="feature-tag">99.9% uptime</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,217,61,0.1)">👥</div>
+        <div class="feature-title" data-t="s3_title">Accès contrôlé</div>
+        <div class="feature-desc" data-t="s3_desc">Chaque vendeur n'accède qu'à ce dont il a besoin. Personne ne peut modifier ce qu'il ne doit pas modifier.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="s3_t1">Rôles séparés</span><span class="feature-tag" data-t="s3_t2">Accès limité</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(255,107,107,0.1)">🚫</div>
+        <div class="feature-title" data-t="s4_title">Blocage automatique</div>
+        <div class="feature-desc" data-t="s4_desc">Après 5 tentatives de connexion échouées, le compte est bloqué 5 minutes pour protéger contre les intrusions.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="s4_t1">Anti-intrusion</span><span class="feature-tag" data-t="s4_t2">Blocage auto</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(0,217,126,0.1)">📡</div>
+        <div class="feature-title" data-t="s5_title">Données sauvegardées</div>
+        <div class="feature-desc" data-t="s5_desc">Toutes tes données sont sauvegardées automatiquement en temps réel. Même si tu perds ton téléphone, tes données sont en sécurité.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="s5_t1">Sauvegarde auto</span><span class="feature-tag" data-t="s5_t2">Temps réel</span></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background:rgba(123,140,255,0.1)">🔑</div>
+        <div class="feature-title" data-t="s6_title">Changement de mot de passe</div>
+        <div class="feature-desc" data-t="s6_desc">Tu peux changer ton mot de passe à tout moment depuis l'application. En cas d'oubli, une procédure de récupération sécurisée est disponible.</div>
+        <div class="feature-tags"><span class="feature-tag" data-t="s6_t1">Récupération facile</span><span class="feature-tag" data-t="s6_t2">Contrôle total</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRIX -->
+<section id="prix">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-badge" data-t="price_badge">Tarifs</div>
+      <h2 class="section-title" data-t="price_title">Un prix juste<br/>pour chaque boutique</h2>
+      <p class="section-sub" style="margin:0 auto" data-t="price_sub">Commence avec 30 jours gratuits. Passe en Pro quand tu es prêt. Aucune carte bancaire requise.</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <div class="price-plan" data-t="p1_plan">Essai</div>
+        <div class="price-amount">0 <span style="font-size:22px;color:var(--muted)">FCFA</span></div>
+        <div class="price-period" data-t="p1_period">30 jours gratuits</div>
+        <hr class="price-divider"/>
+        <ul class="price-features">
+          <li data-t="p1_f1">1 boutique</li>
+          <li data-t="p1_f2">Jusqu'à 50 produits</li>
+          <li data-t="p1_f3">100 ventes / mois</li>
+          <li data-t="p1_f4">Rapports basiques</li>
+          <li data-t="p1_f5">Mode hors ligne</li>
+          <li class="disabled" data-t="p1_f6">Vendeurs multiples</li>
+          <li class="disabled" data-t="p1_f7">Bilan trimestriel</li>
+          <li class="disabled" data-t="p1_f8">Support prioritaire</li>
+        </ul>
+        <button class="price-btn price-btn-secondary" onclick="window.open('https://mamystock.vercel.app')" data-t="p1_btn">Commencer l'essai gratuit</button>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge" data-t="popular_badge">⭐ Le plus populaire</div>
+        <div class="price-plan" data-t="p2_plan">Pro</div>
+        <div class="price-amount" style="color:var(--green)">5 000 <span style="font-size:22px;color:var(--muted)">FCFA</span></div>
+        <div class="price-period" data-t="p2_period">par mois · ~8,50 USD</div>
+        <hr class="price-divider"/>
+        <ul class="price-features">
+          <li data-t="p2_f1">1 boutique</li>
+          <li data-t="p2_f2">Produits illimités</li>
+          <li data-t="p2_f3">Ventes illimitées</li>
+          <li data-t="p2_f4">Rapports avancés</li>
+          <li data-t="p2_f5">Mode hors ligne</li>
+          <li data-t="p2_f6">Vendeurs multiples</li>
+          <li data-t="p2_f7">Bilan trimestriel PDF</li>
+          <li data-t="p2_f8">Support prioritaire WhatsApp</li>
+        </ul>
+        <button class="price-btn price-btn-primary" onclick="window.open('https://mamystock.vercel.app')" data-t="p2_btn">Essayer 30 jours gratuits</button>
+      </div>
+      <div class="price-card">
+        <div class="price-plan" data-t="p3_plan">Business</div>
+        <div class="price-amount">15 000 <span style="font-size:22px;color:var(--muted)">FCFA</span></div>
+        <div class="price-period" data-t="p3_period">par mois · ~25 USD</div>
+        <hr class="price-divider"/>
+        <ul class="price-features">
+          <li data-t="p3_f1">Jusqu'à 5 boutiques</li>
+          <li data-t="p3_f2">Tout du plan Pro</li>
+          <li data-t="p3_f3">Dashboard multi-boutiques</li>
+          <li data-t="p3_f4">Export Excel/PDF</li>
+          <li data-t="p3_f5">Formation incluse</li>
+          <li data-t="p3_f6">Support dédié 24/7</li>
+        </ul>
+        <button class="price-btn price-btn-secondary" onclick="window.open('https://wa.me/23562282320')" data-t="p3_btn">Contacter l'équipe</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TÉMOIGNAGES -->
+<section id="temoignages">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-badge" data-t="test_badge">Témoignages</div>
+      <h2 class="section-title" data-t="test_title">Ils ont transformé<br/>leur boutique</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-t="t1_text">"Avant PrimoGest, je perdais au moins <strong>200 000 FCFA de dettes par mois</strong>. Maintenant je récupère tout. L'application m'a sauvé la boutique !"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:rgba(0,217,126,0.1)">👩🏾</div>
+          <div><div class="testimonial-name">Fatou Diallo</div><div class="testimonial-role" data-t="t1_role">Boutique alimentaire, Marché Central — N'Djamena</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-t="t2_text">"Je peux maintenant voir en temps réel ce que mes vendeurs font, même quand je ne suis pas là. <strong>Je dors enfin tranquille.</strong>"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:rgba(123,140,255,0.1)">👨🏾</div>
+          <div><div class="testimonial-name">Amadou Koné</div><div class="testimonial-role" data-t="t2_role">Grossiste, Quartier Moursal — N'Djamena</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-t="t3_text">"L'application marche même sans internet — c'est ce qui m'a convaincu. <strong>Parfait pour notre réseau au Tchad.</strong>"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" style="background:rgba(255,159,67,0.1)">👨🏾‍💼</div>
+          <div><div class="testimonial-name">Hassan Ibrahim</div><div class="testimonial-role" data-t="t3_role">Quincaillerie, Moundou — Tchad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--dark)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-badge">FAQ</div>
+      <h2 class="section-title" data-t="faq_title">Questions fréquentes</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text" data-t="faq1_q">Est-ce que PrimoGest marche sans internet ?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-t="faq1_a">Oui ! PrimoGest fonctionne complètement hors ligne après la première connexion. Tu peux vendre, gérer ton stock et consulter tes rapports sans réseau. Quand internet revient, tout se synchronise automatiquement.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text" data-t="faq2_q">Dois-je télécharger l'app sur le Play Store ?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-t="faq2_a">Non ! PrimoGest est une PWA. Il suffit d'ouvrir mamystock.vercel.app dans Chrome sur Android, puis de cliquer "Ajouter à l'écran d'accueil". L'icône apparaît sur ton téléphone sans passer par le Play Store.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text" data-t="faq3_q">Mes données sont-elles en sécurité ?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-t="faq3_a">Absolument. PrimoGest utilise Firebase de Google pour stocker tes données. Tes mots de passe sont chiffrés avec SHA-256 et tes données sont sauvegardées automatiquement en temps réel.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text" data-t="faq4_q">Combien de vendeurs puis-je ajouter ?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-t="faq4_a">Avec le plan Pro et Business, tu peux ajouter autant de vendeurs que tu veux. Chaque vendeur a son propre compte avec accès limité — il peut vendre mais ne peut pas modifier ton stock.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text" data-t="faq5_q">Est-ce disponible en arabe ?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-t="faq5_a">Oui ! PrimoGest est disponible en 3 langues : Français, Anglais et Arabe. L'interface s'adapte automatiquement de droite à gauche pour l'arabe. Idéal pour les commerçants arabophones du Tchad et du Cameroun nord.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span class="faq-question-text" data-t="faq6_q">Comment payer l'abonnement Pro ?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-answer" data-t="faq6_a">Contacte-nous sur WhatsApp au +235 62 28 23 20. Nous acceptons les paiements par Airtel Money, Moov Money, et virement bancaire. Le premier mois est gratuit, aucune carte bancaire requise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="container reveal" style="text-align:center">
+    <div class="section-badge" data-t="cta_badge">Rejoins PrimoGest</div>
+    <h2 class="section-title" data-t="cta_title">Prêt à transformer<br/>ta boutique ?</h2>
+    <p class="section-sub" style="margin:0 auto 40px" data-t="cta_sub">Rejoins les commerçants qui gèrent leur boutique comme les grands. Commence gratuitement aujourd'hui.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="https://mamystock.vercel.app" target="_blank" class="btn-primary" data-t="cta_btn1">🚀 Créer mon compte gratuit</a>
+      <a href="https://wa.me/23562282320" target="_blank" class="btn-secondary" data-t="cta_btn2">💬 Parler à un conseiller</a>
+    </div>
+    <p style="margin-top:20px;font-size:13px;color:var(--muted)" data-t="cta_note">✅ Gratuit 30 jours &nbsp;·&nbsp; ✅ Sans carte bancaire &nbsp;·&nbsp; ✅ Installable sur Android</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="display:inline-flex">
+        <div class="nav-logo-icon">P</div>
+        <span class="nav-logo-text">PrimoGest</span>
+      </a>
+      <p data-t="footer_desc">Le SaaS N°1 des commerçants d'Afrique centrale. Stock, ventes, dettes et factures — tout en un, même sans internet.</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-t="footer_product">Produit</div>
+      <ul class="footer-links">
+        <li><a href="#fonctionnalites" data-t="nav_features">Fonctionnalités</a></li>
+        <li><a href="#prix" data-t="nav_pricing">Tarifs</a></li>
+        <li><a href="#securite" data-t="nav_security">Sécurité</a></li>
+        <li><a href="https://mamystock.vercel.app" target="_blank" data-t="footer_demo">Démo live</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-t="footer_support">Support</div>
+      <ul class="footer-links">
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://wa.me/23562282320" target="_blank">WhatsApp Support</a></li>
+        <li><a href="#" data-t="footer_guide">Guide de démarrage</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title" data-t="footer_contact">Contact</div>
+      <ul class="footer-links">
+        <li><a href="https://wa.me/23562282320" target="_blank">+235 62 28 23 20</a></li>
+        <li><a href="#">N'Djamena, Tchad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy" data-t="footer_copy">© 2026 PrimoGest · Fait avec ❤️ au Tchad 🇹🇩</div>
+    <div class="lang-btns">
+      <button class="lang-btn active" onclick="setLang('fr')">🇫🇷 FR</button>
+      <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+      <button class="lang-btn" onclick="setLang('ar')">🇸🇦 AR</button>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/23562282320" target="_blank" class="whatsapp-float" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="32" height="32">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+const TRANSLATIONS = {
+  fr: {
+    nav_features:"Fonctionnalités", nav_roles:"Qui peut l'utiliser", nav_security:"Sécurité",
+    nav_pricing:"Tarifs", nav_cta:"Essayer gratuitement →",
+    hero_badge:"🌍 N°1 en Afrique Centrale",
+    hero_title:"Gère ta boutique<br/><span class='h1-green'>comme un géant</span>",
+    hero_sub:"PrimoGest donne aux commerçants africains les outils des grandes entreprises mondiales. Stock, ventes, dettes, factures — tout en un, même sans internet.",
+    hero_cta1:"🚀 Commencer gratuitement", hero_cta2:"Voir comment ça marche →",
+    stat1:"Commerçants adressables", stat2:"Langues (FR, EN, AR)", stat3:"Fonctionne hors ligne", stat4:"Pour commencer",
+    prob_badge:"Le problème",
+    prob_title:"Le commerce africain<br/>perd des milliards chaque année",
+    prob_sub:"Les commerçants africains sont talentueux. Mais sans les bons outils, ils perdent de l'argent chaque jour.",
+    prob1_title:"Le cahier ne suffit plus", prob1_desc:"Dettes oubliées, erreurs de calcul, cahier perdu — le système papier détruit la rentabilité.", prob1_stat:"des dettes jamais récupérées",
+    prob2_title:"Stock incontrôlé", prob2_desc:"Sans suivi en temps réel, les ruptures de stock font perdre des ventes.", prob2_stat:"de perte sur le stock",
+    prob3_title:"Vendeurs incontrôlables", prob3_desc:"Sans traçabilité, impossible de savoir qui a vendu quoi, quand, et à quel prix.", prob3_stat:"de perte due aux vendeurs",
+    prob4_title:"Aucune visibilité business", prob4_desc:"Sans rapports, le commerçant ne sait pas si son business est rentable.", prob4_stat:"sans vision financière claire",
+    feat_badge:"La solution",
+    feat_title:"Tout ce dont tu as besoin,<br/>dans ton téléphone",
+    feat_sub:"PrimoGest est le seul SaaS conçu pour les commerçants d'Afrique centrale. Simple, puissant, ça marche sans internet.",
+    f1_title:"Gestion de Stock", f1_desc:"Ajoute tes produits, suis les quantités, reçois des alertes avant la rupture.", f1_t1:"Alertes automatiques", f1_t2:"Calcul de marge",
+    f2_title:"Ventes Express", f2_desc:"Enregistre une vente en moins de 10 secondes. Cash, Mobile Money, ou crédit.", f2_t1:"10 sec par vente", f2_t2:"3 modes de paiement",
+    f3_title:"Cahier de Dettes", f3_desc:"Plus jamais une dette oubliée. Fiche client, historique, remboursements — tout tracé automatiquement.", f3_t1:"Fiche client", f3_t2:"Rappel WhatsApp",
+    f4_title:"Factures Uniques", f4_desc:"Génère des factures professionnelles avec numéro unique, heure exacte, et nom du vendeur.", f4_t1:"N° unique", f4_t2:"Impression Bluetooth",
+    f5_title:"Rapports & Statistiques", f5_desc:"Chiffre d'affaires, bénéfice, top produits, performance par vendeur.", f5_t1:"Stats en temps réel", f5_t2:"Top produits",
+    f6_title:"100% Hors Ligne", f6_desc:"Vends même sans réseau. Quand internet revient, tout se synchronise avec Firebase.", f6_t1:"Sans WiFi", f6_t2:"Sync automatique",
+    roles_badge:"2 rôles",
+    roles_title:"Un accès adapté<br/>à chaque personne",
+    roles_sub:"Propriétaire ou vendeur — chacun voit uniquement ce dont il a besoin. Ta boutique est protégée.",
+    role1_title:"Propriétaire", role1_desc:"Le patron de la boutique. Il voit tout et contrôle tout.",
+    role1_f1:"Gestion stock complète", role1_f2:"Toutes les ventes + rapports", role1_f3:"Cahier de dettes clients", role1_f4:"Factures personnalisées", role1_f5:"Gestion des vendeurs", role1_f6:"Bilan financier trimestriel",
+    role2_title:"Vendeur", role2_desc:"Le caissier. Il vend uniquement — sans toucher aux données sensibles.",
+    role2_f1:"Enregistrer des ventes", role2_f2:"Générer des factures", role2_f3:"Modifier le stock", role2_f4:"Voir les rapports financiers", role2_f5:"Accéder aux dettes",
+    sec_badge:"🔒 Sécurité",
+    sec_title:"Tes données sont<br/>entre de bonnes mains",
+    sec_sub:"PrimoGest est conçu avec les mêmes standards de sécurité que les grandes applications mondiales.",
+    s1_title:"Mots de passe chiffrés", s1_desc:"Tous les mots de passe sont chiffrés avec SHA-256 avant d'être stockés. Même nous ne pouvons pas les lire.", s1_t1:"Chiffrement fort",
+    s2_title:"Firebase Google", s2_desc:"Tes données sont sur Firebase de Google — la même infrastructure utilisée par des millions d'entreprises.",
+    s3_title:"Accès contrôlé", s3_desc:"Chaque vendeur n'accède qu'à ce dont il a besoin. Personne ne peut modifier ce qu'il ne doit pas.", s3_t1:"Rôles séparés", s3_t2:"Accès limité",
+    s4_title:"Blocage automatique", s4_desc:"Après 5 tentatives échouées, le compte est bloqué 5 minutes pour protéger contre les intrusions.", s4_t1:"Anti-intrusion", s4_t2:"Blocage auto",
+    s5_title:"Données sauvegardées", s5_desc:"Toutes tes données sont sauvegardées automatiquement. Même si tu perds ton téléphone, tes données sont en sécurité.", s5_t1:"Sauvegarde auto", s5_t2:"Temps réel",
+    s6_title:"Changement de mot de passe", s6_desc:"Tu peux changer ton mot de passe à tout moment. En cas d'oubli, une procédure de récupération sécurisée est disponible.", s6_t1:"Récupération facile", s6_t2:"Contrôle total",
+    price_badge:"Tarifs",
+    price_title:"Un prix juste<br/>pour chaque boutique",
+    price_sub:"Commence avec 30 jours gratuits. Passe en Pro quand tu es prêt. Aucune carte bancaire requise.",
+    p1_plan:"Essai", p1_period:"30 jours gratuits",
+    p1_f1:"1 boutique", p1_f2:"Jusqu'à 50 produits", p1_f3:"100 ventes / mois", p1_f4:"Rapports basiques", p1_f5:"Mode hors ligne", p1_f6:"Vendeurs multiples", p1_f7:"Bilan trimestriel", p1_f8:"Support prioritaire",
+    p1_btn:"Commencer l'essai gratuit",
+    popular_badge:"⭐ Le plus populaire",
+    p2_plan:"Pro", p2_period:"par mois · ~8,50 USD",
+    p2_f1:"1 boutique", p2_f2:"Produits illimités", p2_f3:"Ventes illimitées", p2_f4:"Rapports avancés", p2_f5:"Mode hors ligne", p2_f6:"Vendeurs multiples", p2_f7:"Bilan trimestriel PDF", p2_f8:"Support prioritaire WhatsApp",
+    p2_btn:"Essayer 30 jours gratuits",
+    p3_plan:"Business", p3_period:"par mois · ~25 USD",
+    p3_f1:"Jusqu'à 5 boutiques", p3_f2:"Tout du plan Pro", p3_f3:"Dashboard multi-boutiques", p3_f4:"Export Excel/PDF", p3_f5:"Formation incluse", p3_f6:"Support dédié 24/7",
+    p3_btn:"Contacter l'équipe",
+    test_badge:"Témoignages",
+    test_title:"Ils ont transformé<br/>leur boutique",
+    t1_text:"\"Avant PrimoGest, je perdais au moins <strong>200 000 FCFA de dettes par mois</strong>. Maintenant je récupère tout. L'application m'a sauvé la boutique !\"",
+    t1_role:"Boutique alimentaire, Marché Central — N'Djamena",
+    t2_text:"\"Je peux maintenant voir en temps réel ce que mes vendeurs font, même quand je ne suis pas là. <strong>Je dors enfin tranquille.</strong>\"",
+    t2_role:"Grossiste, Quartier Moursal — N'Djamena",
+    t3_text:"\"L'application marche même sans internet — c'est ce qui m'a convaincu. <strong>Parfait pour notre réseau au Tchad.</strong>\"",
+    t3_role:"Quincaillerie, Moundou — Tchad",
+    faq_title:"Questions fréquentes",
+    faq1_q:"Est-ce que PrimoGest marche sans internet ?", faq1_a:"Oui ! PrimoGest fonctionne complètement hors ligne après la première connexion. Tu peux vendre, gérer ton stock sans réseau. Quand internet revient, tout se synchronise.",
+    faq2_q:"Dois-je télécharger l'app sur le Play Store ?", faq2_a:"Non ! PrimoGest est une PWA. Ouvre mamystock.vercel.app dans Chrome sur Android, clique Ajouter à l'écran d'accueil. L'icône apparaît sans Play Store.",
+    faq3_q:"Mes données sont-elles en sécurité ?", faq3_a:"Absolument. Firebase Google stocke tes données. Tes mots de passe sont chiffrés SHA-256 et tes données sont sauvegardées automatiquement.",
+    faq4_q:"Combien de vendeurs puis-je ajouter ?", faq4_a:"Avec le plan Pro et Business, autant de vendeurs que tu veux. Chaque vendeur a accès limité — il peut vendre mais ne peut pas modifier ton stock.",
+    faq5_q:"Est-ce disponible en arabe ?", faq5_a:"Oui ! PrimoGest est disponible en Français, Anglais et Arabe. L'interface s'adapte de droite à gauche pour l'arabe.",
+    faq6_q:"Comment payer l'abonnement Pro ?", faq6_a:"Contacte-nous sur WhatsApp au +235 62 28 23 20. Nous acceptons Airtel Money, Moov Money, et virement bancaire.",
+    cta_badge:"Rejoins PrimoGest",
+    cta_title:"Prêt à transformer<br/>ta boutique ?",
+    cta_sub:"Rejoins les commerçants qui gèrent leur boutique comme les grands. Commence gratuitement aujourd'hui.",
+    cta_btn1:"🚀 Créer mon compte gratuit", cta_btn2:"💬 Parler à un conseiller",
+    cta_note:"✅ Gratuit 30 jours &nbsp;·&nbsp; ✅ Sans carte bancaire &nbsp;·&nbsp; ✅ Installable sur Android",
+    footer_desc:"Le SaaS N°1 des commerçants d'Afrique centrale. Stock, ventes, dettes et factures — tout en un, même sans internet.",
+    footer_product:"Produit", footer_support:"Support", footer_contact:"Contact",
+    footer_demo:"Démo live", footer_guide:"Guide de démarrage",
+    footer_copy:"© 2026 PrimoGest · Fait avec ❤️ au Tchad 🇹🇩",
+  },
+  en: {
+    nav_features:"Features", nav_roles:"Who can use it", nav_security:"Security",
+    nav_pricing:"Pricing", nav_cta:"Try for free →",
+    hero_badge:"🌍 N°1 in Central Africa",
+    hero_title:"Manage your store<br/><span class='h1-green'>like a giant</span>",
+    hero_sub:"PrimoGest gives African merchants the tools of the world's greatest companies. Stock, sales, debts, invoices — all in one, even without internet.",
+    hero_cta1:"🚀 Start for free", hero_cta2:"See how it works →",
+    stat1:"Addressable merchants", stat2:"Languages (FR, EN, AR)", stat3:"Works offline", stat4:"To get started",
+    prob_badge:"The problem",
+    prob_title:"African commerce<br/>loses billions every year",
+    prob_sub:"African merchants are talented. But without the right tools, they lose money every day without knowing it.",
+    prob1_title:"The notebook is no longer enough", prob1_desc:"Forgotten debts, calculation errors, lost notebooks — the paper system destroys profitability.", prob1_stat:"of debts never recovered",
+    prob2_title:"Uncontrolled stock", prob2_desc:"Without real-time tracking, stockouts lose sales, and overstock ties up capital.", prob2_stat:"loss on inventory",
+    prob3_title:"Uncontrollable sellers", prob3_desc:"Without traceability, impossible to know who sold what, when, and at what price.", prob3_stat:"loss due to sellers",
+    prob4_title:"No business visibility", prob4_desc:"Without reports, the merchant doesn't know if their business is profitable.", prob4_stat:"without clear financial vision",
+    feat_badge:"The solution",
+    feat_title:"Everything you need,<br/>in your phone",
+    feat_sub:"PrimoGest is the only SaaS designed for merchants in Central Africa. Simple, powerful, works without internet.",
+    f1_title:"Stock Management", f1_desc:"Add your products, track quantities in real time, receive alerts before stockouts.", f1_t1:"Automatic alerts", f1_t2:"Margin calculation",
+    f2_title:"Express Sales", f2_desc:"Record a sale in less than 10 seconds. Cash, Mobile Money, or credit.", f2_t1:"10 sec per sale", f2_t2:"3 payment methods",
+    f3_title:"Debt Book", f3_desc:"Never forget a debt again. Customer file, history, repayments — all tracked automatically.", f3_t1:"Customer file", f3_t2:"WhatsApp reminder",
+    f4_title:"Unique Invoices", f4_desc:"Generate professional invoices with unique number, exact time, and seller name.", f4_t1:"Unique number", f4_t2:"Bluetooth printing",
+    f5_title:"Reports & Statistics", f5_desc:"Revenue, profit, top products, seller performance — you know exactly where your money goes.", f5_t1:"Real-time stats", f5_t2:"Top products",
+    f6_title:"100% Offline", f6_desc:"Sell even without network. When internet returns, everything syncs automatically with Firebase.", f6_t1:"Without WiFi", f6_t2:"Auto sync",
+    roles_badge:"2 roles",
+    roles_title:"Access adapted<br/>to each person",
+    roles_sub:"Owner or seller — each sees only what they need. Your store is protected.",
+    role1_title:"Owner", role1_desc:"The store manager. They see everything and control everything.",
+    role1_f1:"Complete stock management", role1_f2:"All sales + reports", role1_f3:"Customer debt book", role1_f4:"Custom invoices", role1_f5:"Seller management", role1_f6:"Quarterly financial report",
+    role2_title:"Seller", role2_desc:"The cashier. They sell only — without touching sensitive data.",
+    role2_f1:"Record sales", role2_f2:"Generate invoices", role2_f3:"Modify stock", role2_f4:"View financial reports", role2_f5:"Access debts",
+    sec_badge:"🔒 Security",
+    sec_title:"Your data is in<br/>good hands",
+    sec_sub:"PrimoGest is built with the same security standards as the world's greatest applications.",
+    s1_title:"Encrypted passwords", s1_desc:"All passwords are encrypted with SHA-256 before being stored. Even we can't read them.", s1_t1:"Strong encryption",
+    s2_title:"Google Firebase", s2_desc:"Your data is stored on Google Firebase — the same infrastructure used by millions of companies worldwide.",
+    s3_title:"Controlled access", s3_desc:"Each seller only accesses what they need. No one can modify what they shouldn't.", s3_t1:"Separate roles", s3_t2:"Limited access",
+    s4_title:"Automatic blocking", s4_desc:"After 5 failed login attempts, the account is blocked for 5 minutes to protect against intrusions.", s4_t1:"Anti-intrusion", s4_t2:"Auto block",
+    s5_title:"Data backed up", s5_desc:"All your data is automatically saved in real time. Even if you lose your phone, your data is safe.", s5_t1:"Auto backup", s5_t2:"Real time",
+    s6_title:"Password change", s6_desc:"You can change your password anytime from the app. If forgotten, a secure recovery procedure is available.", s6_t1:"Easy recovery", s6_t2:"Full control",
+    price_badge:"Pricing",
+    price_title:"Fair pricing<br/>for every store",
+    price_sub:"Start with 30 days free. Go Pro when you're ready. No credit card required.",
+    p1_plan:"Trial", p1_period:"30 days free",
+    p1_f1:"1 store", p1_f2:"Up to 50 products", p1_f3:"100 sales / month", p1_f4:"Basic reports", p1_f5:"Offline mode", p1_f6:"Multiple sellers", p1_f7:"Quarterly report", p1_f8:"Priority support",
+    p1_btn:"Start free trial",
+    popular_badge:"⭐ Most popular",
+    p2_plan:"Pro", p2_period:"per month · ~$8.50",
+    p2_f1:"1 store", p2_f2:"Unlimited products", p2_f3:"Unlimited sales", p2_f4:"Advanced reports", p2_f5:"Offline mode", p2_f6:"Multiple sellers", p2_f7:"Quarterly report PDF", p2_f8:"WhatsApp priority support",
+    p2_btn:"Try 30 days free",
+    p3_plan:"Business", p3_period:"per month · ~$25",
+    p3_f1:"Up to 5 stores", p3_f2:"Everything in Pro", p3_f3:"Multi-store dashboard", p3_f4:"Excel/PDF export", p3_f5:"Training included", p3_f6:"Dedicated 24/7 support",
+    p3_btn:"Contact the team",
+    test_badge:"Testimonials",
+    test_title:"They transformed<br/>their store",
+    t1_text:"\"Before PrimoGest, I was losing at least <strong>200,000 FCFA in debts per month</strong>. Now I recover everything. The app saved my store!\"",
+    t1_role:"Food store, Central Market — N'Djamena",
+    t2_text:"\"I can now see in real time what my sellers are doing, even when I'm not there. <strong>I can finally sleep peacefully.</strong>\"",
+    t2_role:"Wholesaler, Moursal District — N'Djamena",
+    t3_text:"\"The app works even without internet — that's what convinced me. <strong>Perfect for our network in Chad.</strong>\"",
+    t3_role:"Hardware store, Moundou — Chad",
+    faq_title:"Frequently asked questions",
+    faq1_q:"Does PrimoGest work without internet?", faq1_a:"Yes! PrimoGest works completely offline after the first connection. You can sell and manage your stock without network. When internet returns, everything syncs.",
+    faq2_q:"Do I need to download from Play Store?", faq2_a:"No! PrimoGest is a PWA. Open mamystock.vercel.app in Chrome on Android and tap Add to home screen. The icon appears without Play Store.",
+    faq3_q:"Is my data secure?", faq3_a:"Absolutely. Google Firebase stores your data. Passwords are SHA-256 encrypted and data is automatically backed up in real time.",
+    faq4_q:"How many sellers can I add?", faq4_a:"With Pro and Business plans, as many sellers as you want. Each seller has limited access — they can sell but can't modify your stock.",
+    faq5_q:"Is it available in Arabic?", faq5_a:"Yes! PrimoGest is available in French, English and Arabic. The interface automatically adapts right-to-left for Arabic.",
+    faq6_q:"How to pay for Pro subscription?", faq6_a:"Contact us on WhatsApp at +235 62 28 23 20. We accept Airtel Money, Moov Money, and bank transfer.",
+    cta_badge:"Join PrimoGest",
+    cta_title:"Ready to transform<br/>your store?",
+    cta_sub:"Join merchants who manage their store like the big ones. Start for free today.",
+    cta_btn1:"🚀 Create my free account", cta_btn2:"💬 Talk to an advisor",
+    cta_note:"✅ Free 30 days &nbsp;·&nbsp; ✅ No credit card &nbsp;·&nbsp; ✅ Installable on Android",
+    footer_desc:"The N°1 SaaS for merchants in Central Africa. Stock, sales, debts and invoices — all in one, even without internet.",
+    footer_product:"Product", footer_support:"Support", footer_contact:"Contact",
+    footer_demo:"Live demo", footer_guide:"Getting started guide",
+    footer_copy:"© 2026 PrimoGest · Made with ❤️ in Chad 🇹🇩",
+  },
+  ar: {
+    nav_features:"الميزات", nav_roles:"من يمكنه الاستخدام", nav_security:"الأمان",
+    nav_pricing:"الأسعار", nav_cta:"جرب مجاناً ←",
+    hero_badge:"🌍 الأول في وسط أفريقيا",
+    hero_title:"أدر متجرك<br/><span class='h1-green'>كعملاق</span>",
+    hero_sub:"PrimoGest يمنح تجار أفريقيا أدوات الشركات العالمية الكبرى. المخزون والمبيعات والديون والفواتير — كل شيء في واحد، حتى بدون إنترنت.",
+    hero_cta1:"🚀 ابدأ مجاناً", hero_cta2:"كيف يعمل ←",
+    stat1:"تاجر يمكن الوصول إليه", stat2:"لغات (FR, EN, AR)", stat3:"يعمل بدون إنترنت", stat4:"للبدء",
+    prob_badge:"المشكلة",
+    prob_title:"التجارة الأفريقية<br/>تخسر مليارات كل عام",
+    prob_sub:"التجار الأفارقة موهوبون. لكن بدون الأدوات الصحيحة، يخسرون المال كل يوم دون أن يعلموا.",
+    prob1_title:"الدفتر لم يعد كافياً", prob1_desc:"ديون منسية، أخطاء في الحساب، دفتر مفقود — النظام الورقي يدمر الربحية.", prob1_stat:"من الديون لا تُسترد أبداً",
+    prob2_title:"مخزون غير منضبط", prob2_desc:"بدون تتبع فوري، نفاد المخزون يُضيّع المبيعات.", prob2_stat:"خسارة في المخزون",
+    prob3_title:"بائعون لا يمكن السيطرة عليهم", prob3_desc:"بدون نظام تتبع، يستحيل معرفة من باع ماذا ومتى وبأي سعر.", prob3_stat:"خسارة بسبب البائعين",
+    prob4_title:"لا رؤية للأعمال", prob4_desc:"بدون تقارير، لا يعرف التاجر إذا كان عمله مربحاً.", prob4_stat:"بدون رؤية مالية واضحة",
+    feat_badge:"الحل",
+    feat_title:"كل ما تحتاجه،<br/>في هاتفك",
+    feat_sub:"PrimoGest هو النظام الوحيد المصمم خصيصاً لتجار وسط أفريقيا. بسيط، قوي، يعمل بدون إنترنت.",
+    f1_title:"إدارة المخزون", f1_desc:"أضف منتجاتك، تتبع الكميات، استقبل تنبيهات قبل النفاد.", f1_t1:"تنبيهات تلقائية", f1_t2:"حساب الهامش",
+    f2_title:"مبيعات سريعة", f2_desc:"سجل بيعاً في أقل من 10 ثواني. نقداً أو موبايل موني أو دين.", f2_t1:"10 ثوانٍ للبيع", f2_t2:"3 طرق دفع",
+    f3_title:"دفتر الديون", f3_desc:"لا تنسَ ديناً أبداً. بطاقة عميل، تاريخ، مدفوعات — كل شيء مسجل تلقائياً.", f3_t1:"بطاقة عميل", f3_t2:"تذكير واتساب",
+    f4_title:"فواتير فريدة", f4_desc:"أنشئ فواتير احترافية برقم فريد، ووقت دقيق، واسم البائع.", f4_t1:"رقم فريد", f4_t2:"طباعة بلوتوث",
+    f5_title:"التقارير والإحصاءات", f5_desc:"رقم الأعمال، الربح، أفضل المنتجات، أداء البائعين — تعرف أين يذهب مالك.", f5_t1:"إحصاءات فورية", f5_t2:"أفضل المنتجات",
+    f6_title:"100% بدون إنترنت", f6_desc:"بِع حتى بدون شبكة. عند عودة الإنترنت، يتزامن كل شيء تلقائياً.", f6_t1:"بدون واي فاي", f6_t2:"مزامنة تلقائية",
+    roles_badge:"دورين",
+    roles_title:"وصول مناسب<br/>لكل شخص",
+    roles_sub:"مالك أو بائع — كل واحد يرى فقط ما يحتاجه. متجرك محمي.",
+    role1_title:"المالك", role1_desc:"رب المتجر. يرى كل شيء ويتحكم في كل شيء.",
+    role1_f1:"إدارة المخزون كاملة", role1_f2:"كل المبيعات + التقارير", role1_f3:"دفتر ديون العملاء", role1_f4:"فواتير مخصصة", role1_f5:"إدارة البائعين", role1_f6:"التقرير المالي الفصلي",
+    role2_title:"البائع", role2_desc:"أمين الصندوق. يبيع فقط — دون المساس بالبيانات الحساسة.",
+    role2_f1:"تسجيل المبيعات", role2_f2:"إنشاء الفواتير", role2_f3:"تعديل المخزون", role2_f4:"عرض التقارير المالية", role2_f5:"الوصول إلى الديون",
+    sec_badge:"🔒 الأمان",
+    sec_title:"بياناتك في<br/>أيدٍ أمينة",
+    sec_sub:"PrimoGest مبني بنفس معايير الأمان التي تستخدمها أكبر التطبيقات في العالم.",
+    s1_title:"كلمات مرور مشفرة", s1_desc:"جميع كلمات المرور مشفرة بـ SHA-256 قبل التخزين. حتى نحن لا نستطيع قراءتها.", s1_t1:"تشفير قوي",
+    s2_title:"Firebase من Google", s2_desc:"بياناتك على Firebase من Google — نفس البنية التحتية التي تستخدمها ملايين الشركات في العالم.",
+    s3_title:"وصول محكوم", s3_desc:"كل بائع يصل فقط لما يحتاجه. لا أحد يمكنه تعديل ما لا يجب.", s3_t1:"أدوار منفصلة", s3_t2:"وصول محدود",
+    s4_title:"حظر تلقائي", s4_desc:"بعد 5 محاولات دخول فاشلة، يُحظر الحساب 5 دقائق للحماية من الاختراق.", s4_t1:"مضاد للاختراق", s4_t2:"حظر تلقائي",
+    s5_title:"بيانات محفوظة", s5_desc:"تُحفظ بياناتك تلقائياً في الوقت الفعلي. حتى لو فقدت هاتفك، بياناتك في أمان.", s5_t1:"نسخ احتياطي تلقائي", s5_t2:"وقت فعلي",
+    s6_title:"تغيير كلمة المرور", s6_desc:"يمكنك تغيير كلمة المرور في أي وقت من التطبيق. في حالة النسيان، هناك إجراء استرداد آمن.", s6_t1:"استرداد سهل", s6_t2:"تحكم كامل",
+    price_badge:"الأسعار",
+    price_title:"سعر عادل<br/>لكل متجر",
+    price_sub:"ابدأ بـ 30 يوماً مجاناً. انتقل إلى Pro عندما تكون مستعداً. لا بطاقة بنكية مطلوبة.",
+    p1_plan:"تجريبي", p1_period:"30 يوماً مجاناً",
+    p1_f1:"متجر واحد", p1_f2:"حتى 50 منتجاً", p1_f3:"100 بيعة/شهر", p1_f4:"تقارير أساسية", p1_f5:"وضع بدون إنترنت", p1_f6:"بائعون متعددون", p1_f7:"تقرير فصلي", p1_f8:"دعم ذو أولوية",
+    p1_btn:"ابدأ التجربة المجانية",
+    popular_badge:"⭐ الأكثر شعبية",
+    p2_plan:"Pro", p2_period:"شهرياً · ~8.50$",
+    p2_f1:"متجر واحد", p2_f2:"منتجات غير محدودة", p2_f3:"مبيعات غير محدودة", p2_f4:"تقارير متقدمة", p2_f5:"وضع بدون إنترنت", p2_f6:"بائعون متعددون", p2_f7:"تقرير فصلي PDF", p2_f8:"دعم واتساب ذو أولوية",
+    p2_btn:"جرب 30 يوماً مجاناً",
+    p3_plan:"Business", p3_period:"شهرياً · ~25$",
+    p3_f1:"حتى 5 متاجر", p3_f2:"كل مميزات Pro", p3_f3:"لوحة تحكم متعددة المتاجر", p3_f4:"تصدير Excel/PDF", p3_f5:"تدريب مشمول", p3_f6:"دعم مخصص 24/7",
+    p3_btn:"اتصل بالفريق",
+    test_badge:"شهادات العملاء",
+    test_title:"لقد حولوا<br/>متجرهم",
+    t1_text:"\"قبل PrimoGest، كنت أخسر ما لا يقل عن <strong>200,000 فرنك ديوناً شهرياً</strong>. الآن أسترد كل شيء. التطبيق أنقذ متجري!\"",
+    t1_role:"محل مواد غذائية، السوق المركزي — إنجامينا",
+    t2_text:"\"أستطيع الآن رؤية ما يفعله بائعيّ في الوقت الفعلي، حتى عندما لا أكون هناك. <strong>أخيراً أنام بهدوء.</strong>\"",
+    t2_role:"تاجر جملة، حي المورسال — إنجامينا",
+    t3_text:"\"التطبيق يعمل حتى بدون إنترنت — هذا ما أقنعني. <strong>مثالي لشبكتنا في تشاد.</strong>\"",
+    t3_role:"محل أدوات، موندو — تشاد",
+    faq_title:"الأسئلة الشائعة",
+    faq1_q:"هل يعمل PrimoGest بدون إنترنت؟", faq1_a:"نعم! يعمل PrimoGest بالكامل بدون إنترنت بعد أول اتصال. يمكنك البيع وإدارة مخزونك بدون شبكة. عند عودة الإنترنت، يتزامن كل شيء.",
+    faq2_q:"هل أحتاج تنزيله من Play Store؟", faq2_a:"لا! PrimoGest تطبيق PWA. افتح mamystock.vercel.app في Chrome على Android واضغط إضافة إلى الشاشة الرئيسية. تظهر الأيقونة بدون Play Store.",
+    faq3_q:"هل بياناتي في أمان؟", faq3_a:"بالتأكيد. Firebase من Google يخزن بياناتك. كلمات المرور مشفرة بـ SHA-256 وبياناتك محفوظة تلقائياً.",
+    faq4_q:"كم بائعاً يمكنني إضافته؟", faq4_a:"مع خطتي Pro وBusiness، أي عدد تريده من البائعين. كل بائع لديه وصول محدود — يمكنه البيع لكن لا يستطيع تعديل مخزونك.",
+    faq5_q:"هل متوفر باللغة العربية؟", faq5_a:"نعم! PrimoGest متوفر بالفرنسية والإنجليزية والعربية. الواجهة تتكيف تلقائياً من اليمين لليسار للعربية.",
+    faq6_q:"كيف أدفع اشتراك Pro؟", faq6_a:"تواصل معنا على واتساب +235 62 28 23 20. نقبل Airtel Money وMoov Money والتحويل البنكي.",
+    cta_badge:"انضم إلى PrimoGest",
+    cta_title:"مستعد لتحويل<br/>متجرك؟",
+    cta_sub:"انضم إلى التجار الذين يديرون متجرهم مثل الكبار. ابدأ مجاناً اليوم.",
+    cta_btn1:"🚀 إنشاء حسابي المجاني", cta_btn2:"💬 التحدث مع مستشار",
+    cta_note:"✅ مجاني 30 يوماً &nbsp;·&nbsp; ✅ بدون بطاقة بنكية &nbsp;·&nbsp; ✅ قابل للتثبيت على Android",
+    footer_desc:"أفضل نظام SaaS لتجار وسط أفريقيا. المخزون والمبيعات والديون والفواتير — كل شيء في واحد، حتى بدون إنترنت.",
+    footer_product:"المنتج", footer_support:"الدعم", footer_contact:"التواصل",
+    footer_demo:"عرض مباشر", footer_guide:"دليل البدء",
+    footer_copy:"© 2026 PrimoGest · صُنع بـ ❤️ في تشاد 🇹🇩",
+  }
+};
+
+let currentLang = 'fr';
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = TRANSLATIONS[lang];
+  const isRTL = lang === 'ar';
+
+  // Direction
+  document.body.classList.toggle('rtl', isRTL);
+  document.getElementById('html-root').setAttribute('lang', lang);
+  document.getElementById('html-root').setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+
+  // Update all elements with data-t
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (t[key] !== undefined) {
+      el.innerHTML = t[key];
+    }
+  });
+
+  // Update active lang buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.includes(lang.toUpperCase()) || btn.onclick.toString().includes(`'${lang}'`));
+  });
+}
+
+// FAQ Toggle
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
